@@ -1,0 +1,18 @@
+
+
+The solution involves moving disk 1 from peg 0 to peg 1, then disk 2 from peg 0 to peg 2, and finally disk 1 from peg 1 to peg 2. This results in all disks being moved to peg 2 in the correct order.
+
+The moves are as follows:
+
+1. Move disk 1 from peg 0 to peg 1.
+2. Move disk 2 from peg 0 to peg 2.
+3. Move disk 1 from peg 1 to peg 2.
+
+So the full list of moves is:
+
+[[1, 0, 1], [2, 0, 2], [1, 1, 2]]
+
+Each move is represented as [disk, source peg, destination peg].
+
+**Answer:**
+moves = [[1, 0, 1], [2, 0, 2], [1, 1, 2]]

@@ -1,0 +1,7 @@
+disks,expected_moves,exact_solution,missing_final_move,illegal_placement
+2,3,solved,goal_not_reached,larger_on_smaller
+3,7,solved,goal_not_reached,larger_on_smaller
+5,31,solved,goal_not_reached,larger_on_smaller
+6,63,solved,goal_not_reached,larger_on_smaller
+7,127,solved,goal_not_reached,larger_on_smaller
+9,511,solved,goal_not_reached,larger_on_smaller

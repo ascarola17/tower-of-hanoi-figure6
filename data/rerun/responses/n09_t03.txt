@@ -1,0 +1,27 @@
+
+
+To solve the Tower of Hanoi puzzle with 9 disks, we use a recursive approach that follows these steps:
+
+1. **Recursive Move Formula**:
+   - For `n` disks, move the top `n-1` disks from the source peg to the auxiliary peg, using the target peg as the auxiliary.
+   - Move the nth disk from the source peg to the target peg.
+   - Move the `n-1` disks from the auxiliary peg to the target peg, using the source peg as the auxiliary.
+
+2. **Move Generation**:
+   - Each move is determined by the disk number and its position in the sequence.
+   - The smallest disk moves cyclically between pegs in a specific order.
+
+3. **Algorithm**:
+   - Use a list to collect all moves.
+   - Implement a recursive function to move disks, appending each move to the list.
+
+4. **Move List**:
+   - The list includes every move as a tuple `[disk, source, destination]`.
+
+Here is the list of moves required to solve the Tower of Hanoi puzzle with 9 disks:
+
+```plaintext
+[move1, move2, ..., move511]
+```
+
+Each move is generated following the recursive Tower of Hanoi algorithm, ensuring that no larger disk is placed on top of a smaller one.

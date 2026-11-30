@@ -1,0 +1,69 @@
+
+
+To solve the Tower of Hanoi puzzle with six disks, we follow the recursive approach where we move the top n-1 disks from the source peg to the auxiliary peg, then move the nth disk from the source to the target peg, and finally move the n-1 disks from the auxiliary to the target peg. Here is the sequence of moves:
+
+1. Move disk 1 from peg 0 to peg 2.
+2. Move disk 2 from peg 0 to peg 1.
+3. Move disk 1 from peg 2 to peg 1.
+4. Move disk 3 from peg 0 to peg 2.
+5. Move disk 1 from peg 1 to peg 0.
+6. Move disk 2 from peg 1 to peg 2.
+7. Move disk 1 from peg 0 to peg 2.
+8. Move disk 4 from peg 0 to peg 1.
+9. Move disk 1 from peg 2 to peg 1.
+10. Move disk 2 from peg 2 to peg 0.
+11. Move disk 1 from peg 1 to peg 0.
+12. Move disk 5 from peg 0 to peg 2.
+13. Move disk 1 from peg 0 to peg 1.
+14. Move disk 2 from peg 0 to peg 2.
+15. Move disk 1 from peg 1 to peg 2.
+16. Move disk 6 from peg 0 to peg 2.
+17. Move disk 1 from peg 2 to peg 0.
+18. Move disk 2 from peg 2 to peg 1.
+19. Move disk 1 from peg 0 to peg 1.
+20. Move disk 4 from peg 1 to peg 2.
+21. Move disk 1 from peg 1 to peg 0.
+22. Move disk 2 from peg 1 to peg 2.
+23. Move disk 1 from peg 0 to peg 2.
+24. Move disk 5 from peg 2 to peg 1.
+25. Move disk 1 from peg 2 to peg 0.
+26. Move disk 2 from peg 2 to peg 1.
+27. Move disk 1 from peg 0 to peg 1.
+28. Move disk 3 from peg 2 to peg 0.
+29. Move disk 1 from peg 1 to peg 2.
+30. Move disk 2 from peg 1 to peg 0.
+31. Move disk 1 from peg 2 to peg 0.
+32. Move disk 6 from peg 2 to peg 1.
+33. Move disk 1 from peg 0 to peg 2.
+34. Move disk 2 from peg 0 to peg 1.
+35. Move disk 1 from peg 2 to peg 1.
+36. Move disk 4 from peg 2 to peg 0.
+37. Move disk 1 from peg 1 to peg 2.
+38. Move disk 2 from peg 1 to peg 0.
+39. Move disk 1 from peg 2 to peg 0.
+40. Move disk 5 from peg 1 to peg 2.
+41. Move disk 1 from peg 0 to peg 1.
+42. Move disk 2 from peg 0 to peg 2.
+43. Move disk 1 from peg 1 to peg 2.
+44. Move disk 6 from peg 1 to peg 2.
+45. Move disk 1 from peg 2 to peg 0.
+46. Move disk 2 from peg 2 to peg 1.
+47. Move disk 1 from peg 0 to peg 1.
+48. Move disk 3 from peg 0 to peg 2.
+49. Move disk 1 from peg 1 to peg 0.
+50. Move disk 2 from peg 1 to peg 2.
+51. Move disk 1 from peg 0 to peg 2.
+52. Move disk 4 from peg 0 to peg 1.
+53. Move disk 1 from peg 2 to peg 1.
+54. Move disk 2 from peg 2 to peg 0.
+55. Move disk 1 from peg 1 to peg 0.
+56. Move disk 5 from peg 2 to peg 1.
+57. Move disk 1 from peg 0 to peg 2.
+58. Move disk 2 from peg 0 to peg 1.
+59. Move disk 1 from peg 2 to peg 1.
+60. Move disk 3 from peg 2 to peg 0.
+61. Move disk 1 from peg 1 to peg 2.
+62. Move disk 2 from peg 1 to peg 0.
+63. Move disk 1 from peg 2 to peg 0.
+
+This sequence of 63 moves will solve the Tower of Hanoi puzzle with six disks, moving all disks from peg 0 to peg 2.

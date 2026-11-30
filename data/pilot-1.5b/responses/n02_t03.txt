@@ -1,0 +1,24 @@
+
+
+The solution involves moving the smaller disks to an auxiliary peg to free up the larger disk. The moves are:
+
+[[1, 0, 1], [1, 1, 2], [2, 0, 2]]
+
+**Step-by-Step Explanation:**
+
+1. **Initial State:** [[2, 1], [], []]
+   - Peg 0: Disk 2 on top of Disk 1.
+   - Pegs 1 and 2 are empty.
+
+2. **Move Disk 1 from Peg 0 to Peg 1:**
+   - Move [1, 0, 1] → Peg 0: [2], Peg 1: [1], Peg 2: []
+
+3. **Move Disk 1 from Peg 1 to Peg 2:**
+   - Move [1, 1, 2] → Peg 1: empty, Peg 2: [1], Peg 0: [2]
+
+4. **Move Disk 2 from Peg 0 to Peg 2:**
+   - Move [2, 0, 2] → Peg 0: empty, Peg 1: empty, Peg 2: [2, 1]
+
+**Final State:** [[], [], [2, 1]]
+
+**Answer:** The moves are [[1, 0, 1], [1, 1, 2], [2, 0, 2]].

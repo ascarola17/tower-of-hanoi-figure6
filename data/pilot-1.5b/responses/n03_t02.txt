@@ -1,0 +1,21 @@
+
+
+To solve the Tower of Hanoi puzzle with pegs numbered 0, 1, and 2 and disks 1, 2, 3 (where 1 is the smallest), we need to move all disks from the initial configuration [[3, 2, 1], [], []] to the target configuration [[], [], [3, 2, 1]]. 
+
+The solution involves moving each disk step by step while adhering to the rules: only one disk can be moved at a time, a larger disk cannot be placed on a smaller disk, and each move is explicitly recorded.
+
+The detailed steps are as follows:
+
+1. Move disk 1 from peg 0 to peg 1.
+2. Move disk 2 from peg 0 to peg 2.
+3. Move disk 1 from peg 1 to peg 2.
+4. Move disk 3 from peg 0 to peg 1.
+5. Move disk 1 from peg 2 to peg 0.
+6. Move disk 2 from peg 2 to peg 1.
+7. Move disk 1 from peg 0 to peg 2.
+
+Each move is recorded as [disk, source peg, destination peg]. The final list of moves is:
+
+\[
+\boxed{[[1, 0, 1], [2, 0, 2], [1, 1, 2], [3, 0, 1], [1, 2, 0], [2, 2, 1], [1, 0, 2]]}
+\]

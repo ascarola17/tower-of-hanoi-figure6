@@ -1,0 +1,29 @@
+
+
+To solve the Tower of Hanoi puzzle with the initial configuration [[3, 2, 1], [], []] and the goal configuration [[], [], [3, 2, 1]], we use the recursive solution. The pegs are numbered 0, 1, and 2. The disks are labeled 1, 2, and 3, with 3 being the largest.
+
+The sequence of moves involves moving the top disks according to the rules: only one disk can be moved at a time, and a larger disk cannot be placed on a smaller one. The moves are recorded as [disk, source peg, destination peg].
+
+The detailed steps are as follows:
+
+1. Move disk 1 from peg 0 to peg 2.
+2. Move disk 2 from peg 0 to peg 1.
+3. Move disk 1 from peg 2 to peg 1.
+4. Move disk 3 from peg 0 to peg 2.
+5. Move disk 1 from peg 1 to peg 0.
+6. Move disk 2 from peg 1 to peg 2.
+7. Move disk 1 from peg 0 to peg 2.
+
+The full list of moves is:
+
+[
+ [1, 0, 2],
+ [2, 0, 1],
+ [1, 2, 1],
+ [3, 0, 2],
+ [1, 1, 0],
+ [2, 1, 2],
+ [1, 0, 2]
+]
+
+\boxed{[[1, 0, 2], [2, 0, 1], [1, 2, 1], [3, 0, 2], [1, 1, 0], [2, 1, 2], [1, 0, 2]]}

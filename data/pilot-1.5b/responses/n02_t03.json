@@ -1,0 +1,16 @@
+{
+  "model": "deepseek-r1:1.5b",
+  "created_at": "2026-11-29T20:29:55.3352085Z",
+  "done_reason": "stop",
+  "prompt_eval_count": 167,
+  "eval_count": 2037,
+  "requested_model": "deepseek-r1:1.5b",
+  "think": true,
+  "options": {
+    "temperature": 0.6,
+    "num_ctx": 8192,
+    "num_predict": 4096,
+    "seed": 2003
+  },
+  "answer_characters": 682
+}

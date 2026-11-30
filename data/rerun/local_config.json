@@ -1,0 +1,23 @@
+{
+  "model": "deepseek-r1:7b",
+  "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+  "ollama": "0.40.19",
+  "gpu": "NVIDIA GeForce RTX 4060",
+  "quantization": "Q4_K_M",
+  "kv_cache": "q8_0",
+  "flash_attention": "true",
+  "planned_disk_counts": [
+    2,
+    3,
+    5,
+    6,
+    7,
+    9
+  ],
+  "trials_per_size": 3,
+  "options": {
+    "temperature": 0.6,
+    "num_ctx": 16384,
+    "num_predict": 12288
+  }
+}

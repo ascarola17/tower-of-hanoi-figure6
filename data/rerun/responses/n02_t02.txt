@@ -1,0 +1,19 @@
+
+
+To solve the Tower of Hanoi puzzle with the initial configuration [[2, 1], [], []] and the goal configuration [[], [], [2, 1]], we follow these steps:
+
+1. Move disk 1 from peg 0 to peg 1. This is allowed because peg 1 is empty.
+2. Move disk 2 from peg 0 to peg 2. This is allowed because peg 2 is empty.
+3. Move disk 1 from peg 1 to peg 2. This is allowed because peg 2 already has disk 2, and disk 1 can be placed on top of disk 2.
+
+The moves are as follows:
+
+1. Move disk 1 from peg 0 to peg 1.
+2. Move disk 2 from peg 0 to peg 2.
+3. Move disk 1 from peg 1 to peg 2.
+
+Thus, the list of moves is:
+
+\[
+\boxed{[[1, 0, 1], [2, 0, 2], [1, 1, 2]]}
+\]

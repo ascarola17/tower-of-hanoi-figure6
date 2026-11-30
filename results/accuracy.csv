@@ -1,0 +1,7 @@
+disks,min_moves,trials,returned,planned,solved,format_valid,accuracy,format_valid_accuracy,token_limit,illegal,incomplete
+2,3,3,3,3,3,3,1.0,1.0,0,0,0
+3,7,3,3,3,2,2,0.6666666666666666,1.0,1,0,0
+5,31,3,3,3,0,0,0.0,,1,0,0
+6,63,3,3,3,0,0,0.0,,1,0,0
+7,127,3,3,3,0,0,0.0,,1,0,0
+9,511,3,3,3,0,0,0.0,,1,0,0

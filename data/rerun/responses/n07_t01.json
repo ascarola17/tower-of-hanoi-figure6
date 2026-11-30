@@ -1,0 +1,19 @@
+{
+  "model": "deepseek-r1:7b",
+  "created_at": "2026-11-30T20:27:50.212139Z",
+  "done_reason": "length",
+  "prompt_eval_count": 197,
+  "eval_count": 12288,
+  "eval_duration": 329180184000,
+  "requested_model": "deepseek-r1:7b",
+  "think": true,
+  "options": {
+    "temperature": 0.6,
+    "num_ctx": 16384,
+    "num_predict": 12288,
+    "seed": 7001
+  },
+  "parallel_requests": 3,
+  "answer_characters": 0,
+  "thinking_characters": 41726
+}

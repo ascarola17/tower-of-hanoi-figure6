@@ -1,0 +1,14 @@
+Solve this Tower of Hanoi puzzle. The pegs are numbered 0, 1, and 2.
+Disk 1 is the smallest. Each stack is listed from bottom to top.
+Move one disk at a time. You may move only the top disk of a peg.
+Never put a larger disk on a smaller disk.
+
+Example: For [[1], [], []] to [[], [], [1]], the solution is
+moves = [[1, 0, 2]]
+Each move is [disk, source peg, destination peg].
+
+Initial configuration: [[5, 4, 3, 2, 1], [], []]
+Goal configuration: [[], [], [5, 4, 3, 2, 1]]
+
+Return the full list as moves = [[disk, source, destination], ...].
+Use integer disk and peg numbers, and include every move explicitly.
