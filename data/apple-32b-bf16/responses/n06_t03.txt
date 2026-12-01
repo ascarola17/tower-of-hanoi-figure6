@@ -1,0 +1,21 @@
+The solution requires systematically moving all disks from peg 0 to peg 2, following the rules of the Tower of Hanoi. The process involves recursive steps where smaller disks are moved to create space for larger disks. Below is the complete list of moves for transferring 6 disks from peg 0 to peg 2.
+
+```plaintext
+moves = [
+    [1, 0, 1], [2, 0, 2], [1, 1, 2], [3, 0, 1], [1, 2, 0], [2, 2, 1], [1, 0, 1],
+    [4, 0, 2], [1, 1, 2], [2, 1, 0], [1, 2, 0], [3, 1, 2], [1, 0, 1], [2, 0, 2],
+    [1, 1, 2], [5, 0, 1], [1, 2, 0], [2, 2, 1], [1, 0, 1], [3, 2, 0], [1, 1, 2],
+    [2, 1, 2], [1, 2, 1], [4, 2, 0], [1, 1, 2], [2, 0, 2], [1, 2, 1], [3, 0, 2],
+    [1, 1, 2], [2, 2, 1], [1, 0, 1], [6, 0, 2],
+    [1, 1, 2], [2, 1, 0], [1, 2, 0], [3, 1, 2], [1, 0, 1], [2, 0, 2], [1, 1, 2],
+    [4, 1, 0], [1, 2, 0], [2, 2, 1], [1, 0, 1], [3, 2, 1], [1, 1, 2], [2, 1, 2],
+    [1, 2, 1], [5, 1, 2], [1, 2, 0], [2, 2, 1], [1, 0, 1], [3, 2, 0], [1, 1, 2],
+    [2, 1, 2], [1, 2, 1], [4, 2, 1], [1, 0, 2], [2, 1, 2], [1, 2, 1], [3, 0, 2],
+    [1, 1, 0], [2, 2, 1], [1, 0, 1], [4, 2, 0], [1, 1, 2], [2, 0, 2], [1, 2, 1],
+    [3, 1, 2], [1, 0, 1], [2, 2, 0], [1, 1, 2], [5, 0, 2], [1, 2, 1], [2, 0, 2],
+    [1, 1, 0], [3, 2, 1], [1, 0, 2], [2, 1, 2], [1, 2, 0], [4, 1, 2], [1, 0, 1],
+    [2, 0, 2], [1, 1, 2], [3, 2, 0], [1, 0, 1], [2, 2, 0], [1, 0, 2], [6, 0, 2]
+]
+```
+
+Each move transfers the specified disk from the source peg to the destination peg, adhering to the game's rules. This sequence ensures all disks move from peg 0 to peg 2 efficiently without violating the size constraint.

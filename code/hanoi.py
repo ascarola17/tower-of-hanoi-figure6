@@ -44,6 +44,13 @@ def prepare(run, min_disks, max_disks, trials):
 
 
 def extract_moves(answer):
+    # Some replies bold the opening and closing lines around a JSON move list.
+    answer, bold_open = re.subn(
+        r"(?im)^([ \t]*)\*\*(moves[ \t]*=[ \t]*\[)\*\*[ \t]*$",
+        r"\1\2", answer,
+    )
+    if bold_open:
+        answer = re.sub(r"(?m)^([ \t]*)\*\*\]\*\*[ \t]*$", r"\1]", answer)
     markers = list(re.finditer(r"(?im)^\s*moves\s*=\s*", answer))
     if markers:
         candidate = answer[markers[-1].end():]

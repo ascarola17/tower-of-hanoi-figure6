@@ -1,0 +1,7 @@
+The problem can be solved using a recursive approach, breaking down each step into smaller subproblems to move the disks according to the rules. Here is the sequence of moves required to transfer all 5 disks from peg 0 to peg 2:
+
+**moves = [**
+[1,0,2], [2,0,1], [1,2,1], [3,0,2], [1,1,0], [2,1,2], [1,0,2], [4,0,1], [1,2,1], [2,2,0], [1,1,0], [3,2,1], [1,0,2], [2,0,1], [1,2,1], [5,0,2], [1,1,0], [2,1,2], [1,0,2], [3,1,0], [1,2,1], [2,2,0], [1,1,0], [4,1,2], [1,0,2], [2,0,1], [1,2,1], [3,0,2], [1,1,0], [2,1,2], [1,0,2]
+**]**
+
+Each move follows the rules by only moving the top disk and never placing a larger disk on a smaller one, ensuring the goal is achieved in the minimum 31 moves.

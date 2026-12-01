@@ -1,0 +1,90 @@
+{
+  "groups": {
+    "3": {
+      "solves": 3,
+      "tokens": [
+        1510,
+        1842,
+        2360
+      ],
+      "finish": [
+        "stop",
+        "stop",
+        "stop"
+      ],
+      "status": [
+        "solved",
+        "solved",
+        "solved"
+      ],
+      "first_failure": [
+        null,
+        null,
+        null
+      ],
+      "boundaries": [
+        "end_think_marker",
+        "end_think_marker",
+        "end_think_marker"
+      ]
+    },
+    "5": {
+      "solves": 2,
+      "tokens": [
+        9775,
+        5810,
+        8050
+      ],
+      "finish": [
+        "stop",
+        "stop",
+        "stop"
+      ],
+      "status": [
+        "larger_on_smaller",
+        "solved",
+        "solved"
+      ],
+      "first_failure": [
+        12,
+        null,
+        null
+      ],
+      "boundaries": [
+        "end_think_marker",
+        "end_think_marker",
+        "end_think_marker"
+      ]
+    },
+    "6": {
+      "solves": 0,
+      "tokens": [
+        3254,
+        10805,
+        10227
+      ],
+      "finish": [
+        "stop",
+        "stop",
+        "stop"
+      ],
+      "status": [
+        "invalid_peg",
+        "larger_on_smaller",
+        "larger_on_smaller"
+      ],
+      "first_failure": [
+        12,
+        12,
+        22
+      ],
+      "boundaries": [
+        "end_think_marker",
+        "end_think_marker",
+        "end_think_marker"
+      ]
+    }
+  },
+  "solves": 5,
+  "tokens": 53633
+}

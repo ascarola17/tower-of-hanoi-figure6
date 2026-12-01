@@ -1,0 +1,59 @@
+moves = [[1, 0, 2], [2, 0, 1], [1, 2, 1], [3, 0, 2], [1, 1, 0], [2, 1, 2], [1, 0, 2]]
+
+This sequence of moves correctly transfers all disks from Peg 0 to Peg 2 following the rules of the Tower of Hanoi puzzle.
+
+```plaintext
+Initial state:
+Peg0: 3, 2, 1
+Peg1: 
+Peg2: 
+
+Step1: Move disk1 from Peg0 to Peg2 → 
+Peg0:3,2
+Peg1:
+Peg2:1
+
+Step2: Move disk2 from Peg0 to Peg1 → 
+Peg0:3
+Peg1:2
+Peg2:1
+
+Step3: Move disk1 from Peg2 to Peg1 → 
+Peg0:3
+Peg1:2,1
+Peg2:
+
+Step4: Move disk3 from Peg0 to Peg2 → 
+Peg0:
+Peg1:2,1
+Peg2:3
+
+Step5: Move disk1 from Peg1 to Peg0 → 
+Peg0:1
+Peg1:2
+Peg2:3
+
+Step6: Move disk2 from Peg1 to Peg2 → 
+Peg0:1
+Peg1:
+Peg2:3,2
+
+Step7: Move disk1 from Peg0 to Peg2 → 
+Peg0:
+Peg1:
+Peg2:3,2,1
+
+Final state achieved.
+```
+
+The moves list is:
+
+moves = [
+    [1, 0, 2],
+    [2, 0, 1],
+    [1, 2, 1],
+    [3, 0, 2],
+    [1, 1, 0],
+    [2, 1, 2],
+    [1, 0, 2]
+]

@@ -1,6 +1,47 @@
 # Tower of Hanoi accuracy by puzzle size
 
-## Final experiment with Apple's published prompts
+## 32B replication with Apple's published prompts
+
+This class project reproduces the Tower of Hanoi accuracy comparison for three puzzle sizes in [Figure 6 of Shojaee et al.](https://arxiv.org/html/2506.06941v2#S4.F6). The paper uses fixed-rule puzzles to measure how model accuracy changes as problem difficulty increases. The archived prompts come from Appendix A.2.1, with PDF line breaks removed and disk counts inserted. Credit for those prompts belongs to Shojaee et al. under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+We ran the original **DeepSeek-R1-Distill-Qwen-32B** weights at BF16 precision, with vLLM 0.17.1 on NVIDIA RTX PRO 6000 Blackwell Server Edition in Google Cloud Run. The model revision was `711ad2ea6aa40cfca18895e8aca02ab92df1a746`. We matched the published system prompt and user template, temperature 1.0 and a 64,000-token cap. The simulator checked every move in each returned final answer and counted all nine attempts.
+
+| Disks | Minimum moves | Solved | Cap stops | Generated tokens |
+|---|---:|---:|---:|---:|
+| 3 | 7 | 3/3 | 0 | 1,510–2,360 |
+| 5 | 31 | 2/3 | 0 | 5,810–9,775 |
+| 6 | 63 | 0/3 | 0 | 3,254–10,805 |
+
+The 32B rerun solved **5/9**, including **2/6** beyond the worked three-disk example. Observed accuracy was lower at six disks than at three, the direction reported by Apple. All four failures involved illegal moves. Apple used 25 format-filtered samples per size. We used three trials per size, a different serving setup and our own implementation of final-answer scoring.
+
+- [Raw outputs, run settings and scored CSVs](data/apple-32b-bf16/)
+- [Accuracy and generated-token charts](results/apple_32b_accuracy_and_tokens.png)
+- [Report](report/group_tower_of_hanoi_2page_report.pdf), [poster](poster/tower_of_hanoi_poster.pdf) and [speaker notes](poster/speaker_script.pdf)
+
+Replay the final move lists without an inference service:
+
+```sh
+python -m pip install -r requirements.txt
+python code/hanoi.py score data/apple-32b-bf16
+python code/plot_hanoi_32b.py data/apple-32b-bf16 results
+```
+
+For fresh inference, we used Linux, a CUDA GPU with 96 GB of VRAM, about 70 GiB of free scratch space and vLLM 0.17.1. The runner fetches and verifies the pinned release before sampling. On a host with NVIDIA Container Toolkit:
+
+```sh
+mkdir -p hanoi-scratch
+docker run --rm --gpus all --ipc=host \
+  -e VLLM_ENABLE_V1_MULTIPROCESSING=0 \
+  -v "$PWD/hanoi-scratch:/scratch" -v "$PWD/code:/experiment:ro" \
+  --entrypoint python3 vllm/vllm-openai:v0.17.1 \
+  /experiment/run_hanoi_32b.py > hanoi-32b.log 2>&1
+python code/pull_hanoi_32b_logs.py --log-file hanoi-32b.log
+python code/prepare_hanoi_32b_results.py hanoi32b_cloud_records.json data/new-32b-run --prompts data/apple-32b-bf16/prompts
+```
+
+The [published checkpoint](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B) and the [trial runner](code/run_hanoi_32b.py) document the inference setup. The earlier Flash results are archived below as a separate experiment.
+
+## Earlier Flash comparison with Apple's published prompts
 
 We adapted the Tower of Hanoi accuracy panel from [Figure 6 of Shojaee et al.](https://arxiv.org/abs/2506.06941v2). We ran nine fresh requests using hosted DeepSeek V4.1 Flash 1017, with the system prompt and disk-count template from Appendix A.2.1 (pp. 20–21), temperature 1.0 and a 64,000-token cap. We transcribed the published prompt text, removed PDF line wraps and substituted the tested disk count into the user template. The prompt text is attributed to Shojaee et al. under the arXiv version's [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/).
 
@@ -14,7 +55,6 @@ All nine trials finished normally and reached the goal legally in the minimum nu
 
 - [Prompts, raw responses, settings and scores](data/hosted-apple-prompt/)
 - [Accuracy and token-use figure](results/apple_prompt_accuracy_and_tokens.png)
-- [Final report](report/group_tower_of_hanoi_2page_report.pdf) and [poster](poster/tower_of_hanoi_poster.pdf)
 
 Score the archived run and rebuild its plots without new API calls:
 

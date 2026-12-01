@@ -1,83 +1,65 @@
-# Tower of Hanoi hosted DeepSeek walkthrough
+# Tower of Hanoi 32B walkthrough
 
-Rehearse with the poster visible. Hand off at 5:00. The timing includes pointing and the puzzle demonstration. Use the short version for the class handout’s 2–3 minute summary.
+Allow roughly seven minutes total, including the puzzle demonstration and figure pauses.
 
-## Andi Scarola · 0:00–5:00
+## Andi Scarola · 0:00–3:30
 
-### 0:00–1:10 · Research question
+### 0:00–0:50 · Research question
 
-Our project revisits the Tower of Hanoi experiment in Figure 6 of Apple’s paper The Illusion of Thinking. The researchers wanted a way to make a reasoning problem harder in a controlled way. They used puzzles with fixed rules and changed the size of the puzzle. In Tower of Hanoi, the thing that changes is the number of disks. You can check every individual move, which gives a clear definition of what counts as solved.
+We wanted to see how the accuracy of a reasoning model changes as the same puzzle gets harder. Our project revisits the Tower of Hanoi panel in Figure 6 of Apple’s The Illusion of Thinking. Apple used a simulator to check individual moves as well as the final state. We ran DeepSeek-R1-Distill-Qwen-32B, the checkpoint behind Apple’s 32B comparison curve, using the paper’s prompts and reported settings.
 
-Apple reported that accuracy dropped as its models faced larger puzzles. We used the same idea to test a hosted model, DeepSeek V4.1 Flash. Our question was what happened to its accuracy and token use across the sizes we tested.
+That setup gives us a simple question. If we increase the number of disks while everything about the puzzle stays the same, what fraction of the answers actually work? Every response gives us something concrete to score: a sequence of moves that either respects the puzzle rules and reaches the target, or fails one of those checks.
 
-### 1:10–2:35 · Demonstrate the puzzle
+### 0:50–1:55 · Show the puzzle
 
-[Point to Figure 1. Walk through the first three moves of the three-disk puzzle, giving people time to follow the pegs.]
+[Point to Figure 1 and walk through the first three moves.]
 
-Everything starts on peg A. We want the complete stack on peg C. We can move only the top disk on a peg, and a large disk can never sit on a smaller disk. With three disks, we move the smallest from A to C, the middle from A to B, then the smallest from C to B. That frees the largest disk on A and leaves C empty so we can move it there. Then we move the smaller stack onto it.
+All the disks start on peg A. The goal is to move the complete stack to peg C. You can move only the top disk, and a larger disk can never sit on a smaller one. Move the smallest disk from A to C, the middle disk from A to B, and the smallest disk from C to B. Now the largest disk can move to C. Then we rebuild the smaller stack on top. The same rules apply at every size, but the shortest answer grows from seven moves at three disks to 31 at five and 63 at six.
 
-The shortest solution takes seven moves. At five disks it takes 31, and at six it takes 63. [Point to the table.] To move the largest disk, you first have to get the smaller stack out of the way and then move it back on top. That’s why adding a disk makes the minimum number of moves more than double. In our test the model had to write out the actual moves.
+[Point to the table.] That growth happens because you have to move a smaller stack out of the way, move the largest disk once, and then move the smaller stack again. One wrong move can leave the disks in a state where every step after it refers to the wrong peg.
 
-### 2:35–3:50 · How we ran the experiment
+### 1:55–3:30 · Experimental setup
 
-[Point to Experimental design and identify the three tested sizes.]
+We sent three fresh trials at each of those sizes. All used Apple’s published system prompt, the user template with the appropriate disk count, temperature 1.0 and a 64,000-token cap. We ran the original weights at BF16 precision. The asterisk marks three disks because Apple included that exact solution as a worked example. Five- and six-disk trials go beyond that example.
 
-We ran DeepSeek V4.1 Flash 1017 through Google Cloud Model Garden. We sent three fresh requests at each of three, five, and six disks, for nine total. The instructions stayed the same apart from the disk count. We used Apple’s published system prompt and user template. The system prompt includes the full three-disk solution as a worked example. We also matched Apple’s DeepSeek temperature of 1.0 and its cap of 64,000 tokens.
+Our Python simulator replayed the model’s final move list. At each step, it checked that the model moved the top disk without putting a larger disk on a smaller one. It required the entire stack to reach peg C. We counted every returned attempt. Daniel will walk through the results.
 
-We asked for each move using three values: which disk to move, which peg it comes from, and which peg it goes to. Every request was scored against the puzzle size it received.
+[Pause on the three rows in the table before handing off.]
 
-### 3:50–5:00 · How we scored it
+## Daniel Rivera · 3:30–7:00
 
-A Python simulator replayed each answer. At every step it checked that the named disk was on top of the source peg and that the destination could legally receive it. After the last move it checked for the full stack on C. A response with missing or unusable moves counted as a failed trial. This gave us the fraction solved out of all returned trials for each size.
+### 3:30–4:50 · Accuracy
 
-[Point to Figure 2 and pause on the legend.]
+[Point to Figure 2, then the table and orange reference points.]
 
-We also saved the completion-token count and whether the run reached the token cap. My partner will show the accuracy results first and then look at how the token counts changed.
+Our 32B model solved 5 of nine trials overall. The breakdown was 3/3 at 3 disks, 2/3 at 5 disks, 0/3 at 6 disks. The five- and six-disk trials are the informative cases beyond the worked example. We solved 2 of those six. The orange diamonds are approximate readings from Apple’s published 32B result. The error bars are wide because we only measured three trials per size.
 
-## Daniel Rivera · 5:00–10:00
+Our measured accuracy decreased from three to six disks, in the same direction as Apple’s. With three trials, a single extra correct answer changes the observed result by 33 percentage points. The table shows the underlying counts so you can see what each point represents.
 
-### 5:00–6:25 · Read the accuracy graph
+### 4:50–5:55 · Tokens
 
-[Point to the green squares in Figure 2 and read the observed solve counts from the table.]
+[Point to Figure 3 and allow time to read each group.]
 
-DeepSeek V4.1 Flash solved all nine trials. It solved three out of three at three disks, three out of three at five, and three out of three at six. So the measured accuracy stayed at 100 percent through the end of our sweep. The asterisk marks the three-disk case, whose solution appears in the prompt. Five and six disks are the six trials beyond that worked example. The vertical bars are 95 percent Wilson intervals. With only three trials at each size, even a perfect observed score leaves a wide range of plausible underlying accuracy.
+Each mark is one trial. At three disks the run used 1,510–2,360 generated tokens, and at six disks it used 3,254–10,805. 0 of the nine trials hit the cap. This graph counts all generated tokens, including reasoning and final answers. Apple’s lower panel focuses on thinking tokens.
 
-[Pause on the orange diamonds.]
+Every failure involved an illegal move. One six-disk answer tried to move a disk to the same peg. The other two placed a larger disk on a smaller one. Each of those responses ended below the cap, so the simulator could identify a concrete rule violation in the returned moves.
 
-The orange marks are approximate readings from Apple’s published DeepSeek 32B results. Apple’s model dropped from about 95 percent at three disks to roughly 20 percent at five and zero at six. Those marks show the study we were revisiting. We used the same published prompts, temperature and generation cap. The checkpoint, serving setup and evaluation still differed.
+### 5:55–7:00 · What we can conclude
 
-### 6:25–7:55 · Read the token graph
+The comparison uses the same model family and 32B checkpoint, the published prompt, and the reported temperature and cap. Our sample is smaller and our inference and evaluation setup differ. Apple analyzed 25 format-filtered responses per size. We counted all returned attempts and checked the final move list. The results describe the three measured puzzle sizes. More trials and more disk counts would let us estimate where accuracy falls with more confidence.
 
-[Point to the three groups in Figure 3.]
-
-Each square is one hosted trial. At three disks the model used between 496 and 585 completion tokens. At five disks that ranged from 1,502 to 2,275. At six disks it ranged from 2,527 to 2,841. All three groups are separated in this sample. The token use went up at each tested size even though the measured solve rate stayed the same.
-
-The token count here comes directly from the hosted API. It includes generated reasoning and final output. Apple’s lower panel in Figure 6 focused on thinking tokens, so we use our counts to describe this hosted run. The maximum we observed was 2,841 tokens, well below the 64,000-token cap. All nine requests finished normally.
-
-### 7:55–9:10 · What the comparison tells us
-
-[Point to the conclusion, then back to the last green square.]
-
-The hosted model handled six disks in all three trials. Six was the largest size we attempted, so the graph stops there. We still have an unanswered question about where this model’s accuracy begins to fall. The accuracy chart tells us how it did on the measured cases. The token chart shows how much more it generated as the required move lists grew.
-
-Apple used 25 samples per size with format filtering and a 64,000-token cap for its DeepSeek experiments. We used three trials per size and counted all responses. The checkpoint, serving environment and scoring details still differ, so the result does not isolate the effect of switching models.
-
-### 9:10–10:00 · Takeaway and next test
-
-The takeaway is that hosted DeepSeek solved nine out of nine problems across the three sizes we tested, while its token use increased. The next test would extend the hosted sweep beyond six disks and repeat each size more times, with the same prompt format, scoring rules, and cap. That would give us a better estimate of when accuracy starts to fall and whether token use continues to grow.
-
-[Pause, point once more to the two plots, then thank the audience.]
+[Point to the stated limits and pause.] A larger study could also report exactly how many answers each scoring policy excludes. That would let us see whether the gap comes from the model’s moves, the format it used, or the way we counted failures.
 
 ## Short version · About 2½ minutes total
 
 **Andi Scarola · About 1:15**
 
-We revisited the Tower of Hanoi experiment in Figure 6 of Apple’s The Illusion of Thinking. You move a stack of disks from peg A to peg C. You can move only the top disk, and a bigger disk can never go on top of a smaller one. The rules stay fixed, but the minimum solution length grows from seven moves at three disks to 63 at six.
+We revisited the Tower of Hanoi panel in Figure 6 of Apple’s The Illusion of Thinking. We wanted to see how often a reasoning model could solve the same puzzle as we added disks. You move one disk at a time, from the top of a peg, and you can never put a larger disk on a smaller disk. Those rules stay fixed while the shortest solution grows from seven to 31 to 63 moves.
 
-We ran DeepSeek V4.1 Flash on Google Cloud with Apple’s published prompts, temperature and generation cap. We collected three fresh trials each at three, five, and six disks. A Python simulator replayed every answer. It counted a solve only when every move was legal and the full stack reached the target peg.
+We used DeepSeek-R1-Distill-Qwen-32B, Apple’s published system and user prompts, temperature 1.0 and a 64,000-token cap. We ran the original weights at BF16 precision. We ran three trials each at three, five and six disks. Our simulator replayed each final move list and checked that all disks ended on the target peg.
 
 **Daniel Rivera · About 1:15**
 
-[Point to Figures 2 and 3.] The hosted model solved all nine trials. It got three out of three at each size, including both sizes beyond the three-disk worked example. Apple’s published 32B curve dropped over this range. We tested a different checkpoint and used fewer trials, so we treat Apple’s points as a published reference.
+We solved 5 of nine trials, with 3/3 at 3 disks, 2/3 at 5 disks, 0/3 at 6 disks. Apple’s prompt includes the three-disk answer, so we highlight 2 of six at the two sizes beyond the example. The orange diamonds show Apple’s published accuracy, approximately 95 percent, 20 percent and zero at the three respective sizes. Our measured accuracy decreased from three to six disks, in the same direction as Apple’s.
 
-The token counts tell another part of the story. At three disks, the model used 496 to 585 completion tokens. At six disks, it used 2,527 to 2,841. Every run ended below the 64,000-token cap. The model solved everything we tested, and its output grew with puzzle size. More trials and a sweep beyond six disks would let us see where its accuracy begins to drop.
+With just three trials per size, every answer changes the measured accuracy by 33 percentage points. Apple analyzed 25 format-filtered responses and we counted every returned final answer. Our second graph shows generated tokens by trial, including reasoning and the final answer. 0 of nine trials hit the cap. More trials would narrow the uncertainty, and adding harder cases would help locate where performance drops.
