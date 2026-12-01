@@ -1,0 +1,60 @@
+{
+  "groups": {
+    "3": {
+      "solves": 3,
+      "tokens": [
+        540,
+        496,
+        585
+      ],
+      "finish": [
+        "stop",
+        "stop",
+        "stop"
+      ],
+      "status": [
+        "solved",
+        "solved",
+        "solved"
+      ]
+    },
+    "5": {
+      "solves": 3,
+      "tokens": [
+        1502,
+        1736,
+        2275
+      ],
+      "finish": [
+        "stop",
+        "stop",
+        "stop"
+      ],
+      "status": [
+        "solved",
+        "solved",
+        "solved"
+      ]
+    },
+    "6": {
+      "solves": 3,
+      "tokens": [
+        2841,
+        2694,
+        2527
+      ],
+      "finish": [
+        "stop",
+        "stop",
+        "stop"
+      ],
+      "status": [
+        "solved",
+        "solved",
+        "solved"
+      ]
+    }
+  },
+  "solves": 9,
+  "tokens": 15196
+}

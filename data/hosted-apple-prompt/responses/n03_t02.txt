@@ -1,0 +1,51 @@
+Alright — let's reason step by step for the classic 3-disk Tower of Hanoi.
+
+We have:
+
+- Initial: peg0 = [3, 2, 1] (3 is bottom), peg1 = [], peg2 = []
+- Goal: peg2 = [3, 2, 1], peg0 = [], peg1 = []
+
+The optimal solution for 3 disks takes \(2^3 - 1 = 7\) moves.
+
+I’ll step through the moves:
+
+---
+
+**Step-by-step reasoning**
+
+1. We need the largest disk (3) to get to peg2. To do that, disks 1 and 2 must be moved off peg0 first → onto peg1 (since disk3 needs peg2 empty when moved).
+   To get disks 1 and 2 onto peg1:
+   - Move disk1: peg0 → peg2 (temporarily)
+   - Move disk2: peg0 → peg1
+   - Move disk1: peg2 → peg1  
+   State after: peg0=[3], peg1=[2,1], peg2=[]
+
+2. Now move disk3: peg0 → peg2 (goal peg).  
+   State: peg0=[], peg1=[2,1], peg2=[3]
+
+3. Now need to move disks 1 and 2 from peg1 to peg2 on top of disk3.
+   - Move disk1: peg1 → peg0
+   - Move disk2: peg1 → peg2
+   - Move disk1: peg0 → peg2
+
+Done.
+
+---
+
+**List of moves in [disk, from, to] format:**
+
+1. [1, 0, 2]
+2. [2, 0, 1]
+3. [1, 2, 1]
+4. [3, 0, 2]
+5. [1, 1, 0]
+6. [2, 1, 2]
+7. [1, 0, 2]
+
+---
+
+**Final answer:**
+
+```text
+moves = [[1, 0, 2], [2, 0, 1], [1, 2, 1], [3, 0, 2], [1, 1, 0], [2, 1, 2], [1, 0, 2]]
+```

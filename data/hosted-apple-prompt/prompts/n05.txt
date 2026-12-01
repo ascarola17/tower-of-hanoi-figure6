@@ -1,0 +1,14 @@
+I have a puzzle with 5 disks of different sizes with
+Initial configuration:
+• Peg 0: 5 (bottom), . . . 2, 1 (top)
+• Peg 1: (empty)
+• Peg 2: (empty)
+Goal configuration:
+• Peg 0: (empty)
+• Peg 1: (empty)
+• Peg 2: 5 (bottom), . . . 2, 1 (top)
+Rules:
+• Only one disk can be moved at a time.
+• Only the top disk from any stack can be moved.
+• A larger disk may not be placed on top of a smaller disk.
+Find the sequence of moves to transform the initial configuration into the goal configuration.

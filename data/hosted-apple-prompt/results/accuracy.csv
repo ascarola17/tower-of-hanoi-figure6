@@ -1,0 +1,4 @@
+disks,min_moves,planned,returned,solved,format_failures,accuracy,format_valid_accuracy
+3,7,3,3,3,0,1.0,1.0
+5,31,3,3,3,0,1.0,1.0
+6,63,3,3,3,0,1.0,1.0

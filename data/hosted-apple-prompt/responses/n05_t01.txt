@@ -1,0 +1,78 @@
+I'll solve the Tower of Hanoi puzzle with 5 disks. Let me work through this systematically.
+
+For the Tower of Hanoi, the optimal solution for n disks requires 2^n - 1 moves. For n=5, that's 31 moves.
+
+The recursive strategy is:
+1. Move the top n-1 disks from source to auxiliary peg
+2. Move the largest disk from source to destination
+3. Move the n-1 disks from auxiliary to destination
+
+Let me trace through the solution:
+
+**Step 1:** Move disks 1-4 from peg 0 to peg 1 (using peg 2 as auxiliary)
+- First, move disks 1-3 from peg 0 to peg 2
+  - Move disks 1-2 from peg 0 to peg 1
+    - Move disk 1 from peg 0 to peg 2
+    - Move disk 2 from peg 0 to peg 1
+    - Move disk 1 from peg 2 to peg 1
+  - Move disk 3 from peg 0 to peg 2
+  - Move disks 1-2 from peg 1 to peg 2
+    - Move disk 1 from peg 1 to peg 0
+    - Move disk 2 from peg 1 to peg 2
+    - Move disk 1 from peg 0 to peg 2
+- Move disk 4 from peg 0 to peg 1
+- Move disks 1-3 from peg 2 to peg 1
+  - Move disks 1-2 from peg 2 to peg 0
+    - Move disk 1 from peg 2 to peg 1
+    - Move disk 2 from peg 2 to peg 0
+    - Move disk 1 from peg 1 to peg 0
+  - Move disk 3 from peg 2 to peg 1
+  - Move disks 1-2 from peg 0 to peg 1
+    - Move disk 1 from peg 0 to peg 2
+    - Move disk 2 from peg 0 to peg 1
+    - Move disk 1 from peg 2 to peg 1
+
+**Step 2:** Move disk 5 from peg 0 to peg 2
+
+**Step 3:** Move disks 1-4 from peg 1 to peg 2 (using peg 0 as auxiliary)
+- First, move disks 1-3 from peg 1 to peg 0
+  - Move disks 1-2 from peg 1 to peg 2
+    - Move disk 1 from peg 1 to peg 0
+    - Move disk 2 from peg 1 to peg 2
+    - Move disk 1 from peg 0 to peg 2
+  - Move disk 3 from peg 1 to peg 0
+  - Move disks 1-2 from peg 2 to peg 0
+    - Move disk 1 from peg 2 to peg 1
+    - Move disk 2 from peg 2 to peg 0
+    - Move disk 1 from peg 1 to peg 0
+- Move disk 4 from peg 1 to peg 2
+- Move disks 1-3 from peg 0 to peg 2
+  - Move disks 1-2 from peg 0 to peg 1
+    - Move disk 1 from peg 0 to peg 2
+    - Move disk 2 from peg 0 to peg 1
+    - Move disk 1 from peg 2 to peg 1
+  - Move disk 3 from peg 0 to peg 2
+  - Move disks 1-2 from peg 1 to peg 2
+    - Move disk 1 from peg 1 to peg 0
+    - Move disk 2 from peg 1 to peg 2
+    - Move disk 1 from peg 0 to peg 2
+
+Let me list all 31 moves in order:
+
+moves = [
+[1, 0, 2], [2, 0, 1], [1, 2, 1], [3, 0, 2], [1, 1, 0], [2, 1, 2], [1, 0, 2],
+[4, 0, 1], [1, 2, 1], [2, 2, 0], [1, 1, 0], [3, 2, 1], [1, 0, 2], [2, 0, 1], [1, 2, 1],
+[5, 0, 2],
+[1, 1, 0], [2, 1, 2], [1, 0, 2], [3, 1, 0], [1, 2, 1], [2, 2, 0], [1, 1, 0],
+[4, 1, 2], [1, 0, 2], [2, 0, 1], [1, 2, 1], [3, 0, 2], [1, 1, 0], [2, 1, 2], [1, 0, 2]
+]
+
+Let me verify the final state:
+- After move 15: disks 1-4 are on peg 1, disk 5 is on peg 0
+- Move 16: disk 5 moves from peg 0 to peg 2 ✓
+- Moves 17-31: move disks 1-4 from peg 1 to peg 2
+- Final state: all disks 1-5 on peg 2 in correct order ✓
+
+**Final Answer:**
+
+moves = [[1, 0, 2], [2, 0, 1], [1, 2, 1], [3, 0, 2], [1, 1, 0], [2, 1, 2], [1, 0, 2], [4, 0, 1], [1, 2, 1], [2, 2, 0], [1, 1, 0], [3, 2, 1], [1, 0, 2], [2, 0, 1], [1, 2, 1], [5, 0, 2], [1, 1, 0], [2, 1, 2], [1, 0, 2], [3, 1, 0], [1, 2, 1], [2, 2, 0], [1, 1, 0], [4, 1, 2], [1, 0, 2], [2, 0, 1], [1, 2, 1], [3, 0, 2], [1, 1, 0], [2, 1, 2], [1, 0, 2]]

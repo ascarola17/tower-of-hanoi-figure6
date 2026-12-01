@@ -1,0 +1,266 @@
+We need to solve the classic Tower of Hanoi problem with **6 disks**, all initially on peg 0 and goal is to move them to peg 2.  
+
+When all disks are on the same peg and the goal is to move them to another peg, the optimal solution uses the recursive algorithm:  
+- Move the top n-1 disks from source to auxiliary peg  
+- Move the largest disk from source to target  
+- Move the n-1 disks from auxiliary to target  
+
+For 6 disks, the minimal number of moves is \( 2^6 - 1 = 63 \).  
+Here, the pegs are numbered 0 (source), 1 (auxiliary), 2 (target).  
+
+Let’s define the recursive pattern for reference:
+
+**For n disks from peg A to peg C using peg B**:  
+1. Move n-1 disks from A to B (using C)  
+2. Move disk n from A to C  
+3. Move n-1 disks from B to C (using A)  
+
+This works because:  
+- Largest disk (disk 6) will move only once, after disks 1–5 are on peg 1.  
+- Then move disk 6 from peg 0 to peg 2.  
+- Then move disks 1–5 from peg 1 to peg 2.  
+
+We can generate the full move list.
+
+---
+
+### Step-by-step reconstruction
+
+We can systematically list the moves, following the standard Hanoi sequence.  
+I will write them in the form `[disk, from, to]`.
+
+For n=1 (disk 1 from 0 to 2):  
+`[1,0,2]`
+
+For n=2 (disks 1–2 from 0 to 2):  
+1. Move disk 1 from 0 to 1  
+2. Move disk 2 from 0 to 2  
+3. Move disk 1 from 1 to 2  
+
+For n=3:
+1. Move top 2 from 0 to 1 (using 2 as aux):  
+   - disk 1: 0→2  
+   - disk 2: 0→1  
+   - disk 1: 2→1  
+2. Move disk 3: 0→2  
+3. Move 2 disks from 1 to 2 (using 0):  
+   - disk 1: 1→0  
+   - disk 2: 1→2  
+   - disk 1: 0→2  
+
+This pattern extends.
+
+---
+
+For n=6, let’s build directly (moves grouped by the biggest disk moves):
+
+- Phase 1: Move disks 1–5 from peg 0 to peg 1 (using peg 2 as temporary).  
+  That’s 31 moves.
+
+- Move 32: disk 6 from peg 0 to peg 2.
+
+- Phase 2: Move disks 1–5 from peg 1 to peg 2 (using peg 0 as temporary).  
+  Again 31 moves.
+
+We can now list all 63 moves explicitly:
+
+**Phase 1: 5 disks from 0 → 1 (aux=2)**  
+This itself splits:
+
+Move 4 disks (1–4) 0→2 (aux=1): 15 moves  
+Move disk 5: 0→1  
+Move 4 disks 2→1 (aux=0): 15 moves
+
+Let’s unravel:
+
+First, 4 disks 0→2 (aux=1) means:  
+- Move 3 disks 0→1 (aux=2):  
+  - Move 2 disks 0→2 (aux=1):  
+    - Move 1 disk (disk1) 0→1  
+    - Move disk2 0→2  
+    - Move disk1 1→2  
+  - Move disk3 0→1  
+  - Move 2 disks 2→1 (aux=0):  
+    - Move disk1 2→0  
+    - Move disk2 2→1  
+    - Move disk1 0→1  
+- Move disk4 0→2  
+- Move 3 disks 1→2 (aux=0):  
+  - Move 2 disks 1→0 (aux=2):  
+    - disk1 1→2  
+    - disk2 1→0  
+    - disk1 2→0  
+  - Move disk3 1→2  
+  - Move 2 disks 0→2 (aux=1):  
+    - disk1 0→1  
+    - disk2 0→2  
+    - disk1 1→2  
+
+That’s moves 1–15:
+1. [1,0,1]  
+2. [2,0,2]  
+3. [1,1,2]  
+4. [3,0,1]  
+5. [1,2,0]  
+6. [2,2,1]  
+7. [1,0,1]  
+8. [4,0,2]  
+9. [1,1,2]  
+10. [2,1,0]  
+11. [1,2,0]  
+12. [3,1,2]  
+13. [1,0,1]  
+14. [2,0,2]  
+15. [1,1,2]
+
+Move 16: [5,0,1]
+
+Now move 4 disks from 2→1 (aux=0): 15 moves  
+- 3 disks 2→0 (aux=1):  
+  - 2 disks 2→1 (aux=0):  
+    - disk1 2→0  
+    - disk2 2→1  
+    - disk1 0→1  
+  - disk3 2→0  
+  - 2 disks 1→0 (aux=2):  
+    - disk1 1→2  
+    - disk2 1→0  
+    - disk1 2→0  
+- disk4 2→1  
+- 3 disks 0→1 (aux=2):  
+  - 2 disks 0→2 (aux=1):  
+    - disk1 0→1  
+    - disk2 0→2  
+    - disk1 1→2  
+  - disk3 0→1  
+  - 2 disks 2→1 (aux=0):  
+    - disk1 2→0  
+    - disk2 2→1  
+    - disk1 0→1  
+
+Moves 17–31:
+17. [1,2,0]  
+18. [2,2,1]  
+19. [1,0,1]  
+20. [3,2,0]  
+21. [1,1,2]  
+22. [2,1,0]  
+23. [1,2,0]  
+24. [4,2,1]  
+25. [1,0,1]  
+26. [2,0,2]  
+27. [1,1,2]  
+28. [3,0,1]  
+29. [1,2,0]  
+30. [2,2,1]  
+31. [1,0,1]
+
+So end of Phase 1: disks 1–5 are on peg 1.
+
+Move 32: [6,0,2]
+
+---
+
+**Phase 2: 5 disks from 1 → 2 (aux=0)**  
+This is same as 5 disks from source to target, but source=1, target=2, aux=0.
+
+First move 4 disks 1→0 (aux=2): 15 moves  
+- 3 disks 1→2 (aux=0):  
+  - 2 disks 1→0 (aux=2):  
+    - disk1 1→2  
+    - disk2 1→0  
+    - disk1 2→0  
+  - disk3 1→2  
+  - 2 disks 0→2 (aux=1):  
+    - disk1 0→1  
+    - disk2 0→2  
+    - disk1 1→2  
+- disk4 1→0  
+- 3 disks 2→0 (aux=1):  
+  - 2 disks 2→1 (aux=0):  
+    - disk1 2→0  
+    - disk2 2→1  
+    - disk1 0→1  
+  - disk3 2→0  
+  - 2 disks 1→0 (aux=2):  
+    - disk1 1→2  
+    - disk2 1→0  
+    - disk1 2→0  
+
+Moves 33–47:
+33. [1,1,2]  
+34. [2,1,0]  
+35. [1,2,0]  
+36. [3,1,2]  
+37. [1,0,1]  
+38. [2,0,2]  
+39. [1,1,2]  
+40. [4,1,0]  
+41. [1,2,0]  
+42. [2,2,1]  
+43. [1,0,1]  
+44. [3,2,0]  
+45. [1,1,2]  
+46. [2,1,0]  
+47. [1,2,0]  
+
+Move 48: [5,1,2]
+
+Now move 4 disks 0→2 (aux=1): 15 moves:  
+- 3 disks 0→1 (aux=2):  
+  - 2 disks 0→2 (aux=1):  
+    - disk1 0→1  
+    - disk2 0→2  
+    - disk1 1→2  
+  - disk3 0→1  
+  - 2 disks 2→1 (aux=0):  
+    - disk1 2→0  
+    - disk2 2→1  
+    - disk1 0→1  
+- disk4 0→2  
+- 3 disks 1→2 (aux=0):  
+  - 2 disks 1→0 (aux=2):  
+    - disk1 1→2  
+    - disk2 1→0  
+    - disk1 2→0  
+  - disk3 1→2  
+  - 2 disks 0→2 (aux=1):  
+    - disk1 0→1  
+    - disk2 0→2  
+    - disk1 1→2  
+
+Moves 49–63:
+49. [1,0,1]  
+50. [2,0,2]  
+51. [1,1,2]  
+52. [3,0,1]  
+53. [1,2,0]  
+54. [2,2,1]  
+55. [1,0,1]  
+56. [4,0,2]  
+57. [1,1,2]  
+58. [2,1,0]  
+59. [1,2,0]  
+60. [3,1,2]  
+61. [1,0,1]  
+62. [2,0,2]  
+63. [1,1,2]
+
+All 63 moves listed.
+
+---
+
+Final answer in required format:
+
+```text
+moves = [
+[1,0,1],[2,0,2],[1,1,2],[3,0,1],[1,2,0],[2,2,1],[1,0,1],[4,0,2],
+[1,1,2],[2,1,0],[1,2,0],[3,1,2],[1,0,1],[2,0,2],[1,1,2],[5,0,1],
+[1,2,0],[2,2,1],[1,0,1],[3,2,0],[1,1,2],[2,1,0],[1,2,0],[4,2,1],
+[1,0,1],[2,0,2],[1,1,2],[3,0,1],[1,2,0],[2,2,1],[1,0,1],[6,0,2],
+[1,1,2],[2,1,0],[1,2,0],[3,1,2],[1,0,1],[2,0,2],[1,1,2],[4,1,0],
+[1,2,0],[2,2,1],[1,0,1],[3,2,0],[1,1,2],[2,1,0],[1,2,0],[5,1,2],
+[1,0,1],[2,0,2],[1,1,2],[3,0,1],[1,2,0],[2,2,1],[1,0,1],[4,0,2],
+[1,1,2],[2,1,0],[1,2,0],[3,1,2],[1,0,1],[2,0,2],[1,1,2]
+]
+```

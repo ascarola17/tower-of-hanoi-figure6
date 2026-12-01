@@ -1,11 +1,46 @@
 # Tower of Hanoi accuracy by puzzle size
 
+## Final experiment with Apple's published prompts
+
+We adapted the Tower of Hanoi accuracy panel from [Figure 6 of Shojaee et al.](https://arxiv.org/abs/2506.06941v2). We ran nine fresh requests using hosted DeepSeek V4.1 Flash 1017, with the system prompt and disk-count template from Appendix A.2.1 (pp. 20–21), temperature 1.0 and a 64,000-token cap. We transcribed the published prompt text, removed PDF line wraps and substituted the tested disk count into the user template. The prompt text is attributed to Shojaee et al. under the arXiv version's [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/).
+
+| Disks | Solved | Completion tokens |
+|---|---:|---:|
+| 3 (worked example) | 3/3 | 496–585 |
+| 5 | 3/3 | 1,502–2,275 |
+| 6 | 3/3 | 2,527–2,841 |
+
+All nine trials finished normally and reached the goal legally in the minimum number of moves. The three-disk solution appears in Apple's system prompt. All six trials beyond that example also solved. Apple used a different checkpoint and serving setup, with 25 format-filtered samples per size. We tested three final answers per size and included all returned trials. The plotted Apple values are approximate readings from its published graph. Our API completion tokens include reasoning and final output. Apple's token panel measures thinking tokens.
+
+- [Prompts, raw responses, settings and scores](data/hosted-apple-prompt/)
+- [Accuracy and token-use figure](results/apple_prompt_accuracy_and_tokens.png)
+- [Final report](report/group_tower_of_hanoi_2page_report.pdf) and [poster](poster/tower_of_hanoi_poster.pdf)
+
+Score the archived run and rebuild its plots without new API calls:
+
+```sh
+python code/hanoi.py score data/hosted-apple-prompt
+python code/plot_apple_rerun.py data/hosted-apple-prompt results
+```
+
+To collect fresh responses from an authorized Google Cloud Shell session, copy the archived prompts to a new run directory and call the managed endpoint:
+
+```sh
+mkdir -p data/hosted-apple-prompt-repeat
+cp -r data/hosted-apple-prompt/prompts data/hosted-apple-prompt-repeat/
+python code/run_apple_prompt_hanoi.py data/hosted-apple-prompt-repeat --project YOUR_PROJECT_ID
+```
+
+## Earlier runs
+
+The notes below describe preliminary runs with an adapted prompt. Their trials are archived separately from the final experiment.
+
 This class project adapts Figure 6 of Shojaee et al., *The Illusion of Thinking*,
 using DeepSeek-R1-Distill-Qwen-7B. [Paper and Figure 6](https://arxiv.org/html/2506.06941v2#S4.F6)
 The paper uses rule-based puzzle simulators to measure how reasoning model accuracy
 and generation change as problems grow. We reproduce the Tower of Hanoi accuracy sweep.
 
-## Result
+### Local baseline
 
 3/3 solved at 2 disks and 0/3 at 9 disks. Overall, 5/18 solved. 5 of 18 answers included a parseable move list, with 0 illegal sequences and 0 legal sequences ending in the wrong state. Format-valid accuracy was 5/5. Across all trials, 5 reached the cap. The checker recovered 4 successful move lists embedded in surrounding text. Accuracy was lower at the largest size, matching the direction of the change in Figure 6. Three trials per size leave substantial uncertainty about where accuracy falls.
 
@@ -14,7 +49,7 @@ This run keeps the same puzzle and full-solution scoring criterion. It changes t
 checkpoint, quantization, prompt example, temperature, generation cap, sample count
 and handling of format failures. The 7B checkpoint was chosen to fit the 8 GB RTX 4060.
 
-## Hosted model comparison
+### Earlier hosted comparison with an adapted prompt
 
 We ran nine additional trials with `deepseek-ai/deepseek-v4.1-flash-1017-maas`
 on Google Cloud Model Garden. The calls reused the original prompt text,
@@ -47,18 +82,16 @@ python code/run_vertex_hanoi.py data/rerun data/hosted-flash-rerun --project YOU
 
 See the [hosted model documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/deepseek/deepseek-v41-flash-1017).
 
-## Reproduce and inspect
+### Archived local-run tools
 
 - `data/rerun/` contains raw answers, scores and run settings. `results/` contains the
   verified trial table, summary and accuracy figure.
 - The trial table includes diagnostic replay of complete sequences written as numbered prose or
   one triplet per line. Diagnostics are separate from the main answer-format criterion.
 - `data/pilot-1.5b/` preserves the original 20-trial pilot where available.
-- `report/` contains the two-page report and `poster/` contains the print-ready poster.
+- The current report and poster are linked under the final experiment above.
 
-Run `python -m pip install -r requirements.txt` on Windows, then
-`python code/build_rerun.py data/rerun . --group "Your group members"` to re-score
-the saved answers and regenerate both PDFs.
+Run `python -m pip install -r requirements.txt` to install plotting dependencies. Use a separate output directory when regenerating the PDFs for the archived local experiment.
 
 To collect fresh model answers on Windows, start Ollama in a PowerShell window:
 
