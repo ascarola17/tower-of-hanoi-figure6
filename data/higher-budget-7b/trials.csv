@@ -1,0 +1,7 @@
+"disks","trial","prompt_file","response_file"
+"5","1","prompts/n05.txt","responses/n05_t01.txt"
+"5","2","prompts/n05.txt","responses/n05_t02.txt"
+"5","3","prompts/n05.txt","responses/n05_t03.txt"
+"6","1","prompts/n06.txt","responses/n06_t01.txt"
+"6","2","prompts/n06.txt","responses/n06_t02.txt"
+"6","3","prompts/n06.txt","responses/n06_t03.txt"

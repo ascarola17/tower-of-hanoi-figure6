@@ -1,0 +1,176 @@
+Alright, let's work through this step-by-step.
+
+We have:
+
+- **Pegs**: 0, 1, 2  
+- **Initial state**: All five disks on peg 0, largest at the bottom: `[[5,4,3,2,1], [], []]`  
+- **Goal state**: All five disks on peg 2, same order: `[[], [], [5,4,3,2,1]]`
+
+The rule: move one disk at a time, never place a larger disk on a smaller one.
+
+---
+
+### Step 1 – Understanding the optimal solution
+The classic Tower of Hanoi for \( n \) disks requires \( 2^n - 1 \) moves.
+
+For 5 disks: \( 2^5 - 1 = 31 \) moves.
+
+The optimal strategy:
+
+1. Move top \( n-1 \) disks from source (0) to auxiliary peg (1).
+2. Move largest disk (disk 5) from source (0) to destination (2).
+3. Move \( n-1 \) disks from auxiliary (1) to destination (2).
+
+We can recursively expand this.
+
+---
+
+### Step 2 – Recursive breakdown
+Let’s label:
+
+- Move \( k \) disks from A to C using B as helper.
+- Represent move as `[disk, from, to]`.
+
+We’ll track disks by their size number (1 smallest, 5 largest).
+
+---
+
+#### Phase 1: Move disks 1–4 from peg 0 to peg 1 (using peg 2 as helper)
+This requires solving Tower of Hanoi for 4 disks from 0 to 1.
+
+Sub-steps:
+
+1. Move disks 1–3 from 0 to 2 (using 1 as helper).
+2. Move disk 4 from 0 to 1.
+3. Move disks 1–3 from 2 to 1 (using 0 as helper).
+
+---
+
+##### Phase 1a: Move 3 disks from 0 to 2 (using 1 as helper)
+- Move 2 disks from 0 to 1 (using 2 as helper)
+  - Move disk 1: 0 → 2
+  - Move disk 2: 0 → 1
+  - Move disk 1: 2 → 1
+- Move disk 3: 0 → 2
+- Move 2 disks from 1 to 2 (using 0 as helper)
+  - Move disk 1: 1 → 0
+  - Move disk 2: 1 → 2
+  - Move disk 1: 0 → 2
+
+So Phase 1a moves:
+
+1. [1, 0, 2]  
+2. [2, 0, 1]  
+3. [1, 2, 1]  
+4. [3, 0, 2]  
+5. [1, 1, 0]  
+6. [2, 1, 2]  
+7. [1, 0, 2]
+
+---
+
+##### Phase 1b: Move disk 4 from 0 to 1
+8. [4, 0, 1]
+
+---
+
+##### Phase 1c: Move 3 disks from 2 to 1 (using 0 as helper)
+- Move 2 disks from 2 to 0 (using 1 as helper)
+  - Move disk 1: 2 → 1
+  - Move disk 2: 2 → 0
+  - Move disk 1: 1 → 0
+- Move disk 3: 2 → 1
+- Move 2 disks from 0 to 1 (using 2 as helper)
+  - Move disk 1: 0 → 2
+  - Move disk 2: 0 → 1
+  - Move disk 1: 2 → 1
+
+Moves:
+
+9. [1, 2, 1]  
+10. [2, 2, 0]  
+11. [1, 1, 0]  
+12. [3, 2, 1]  
+13. [1, 0, 2]  
+14. [2, 0, 1]  
+15. [1, 2, 1]
+
+That completes Phase 1: disks 1–4 now on peg 1.
+
+---
+
+#### Phase 2: Move disk 5 from 0 to 2
+16. [5, 0, 2]
+
+---
+
+#### Phase 3: Move disks 1–4 from peg 1 to peg 2 (using 0 as helper)
+
+Breakdown:
+
+- Move 3 disks from 1 to 0 (using 2 as helper)
+  - Move 2 disks from 1 to 2 (using 0 as helper)
+    - Move disk 1: 1 → 0
+    - Move disk 2: 1 → 2
+    - Move disk 1: 0 → 2
+  - Move disk 3: 1 → 0
+  - Move 2 disks from 2 to 0 (using 1 as helper)
+    - Move disk 1: 2 → 1
+    - Move disk 2: 2 → 0
+    - Move disk 1: 1 → 0
+
+Moves:
+
+17. [1, 1, 0]  
+18. [2, 1, 2]  
+19. [1, 0, 2]  
+20. [3, 1, 0]  
+21. [1, 2, 1]  
+22. [2, 2, 0]  
+23. [1, 1, 0]  
+
+- Move disk 4 from 1 to 2
+24. [4, 1, 2]
+
+- Move 3 disks from 0 to 2 (using 1 as helper)
+  - Move 2 disks from 0 to 1 (using 2 as helper)
+    - Move disk 1: 0 → 2
+    - Move disk 2: 0 → 1
+    - Move disk 1: 2 → 1
+  - Move disk 3: 0 → 2
+  - Move 2 disks from 1 to 2 (using 0 as helper)
+    - Move disk 1: 1 → 0
+    - Move disk 2: 1 → 2
+    - Move disk 1: 0 → 2
+
+Moves:
+
+25. [1, 0, 2]  
+26. [2, 0, 1]  
+27. [1, 2, 1]  
+28. [3, 0, 2]  
+29. [1, 1, 0]  
+30. [2, 1, 2]  
+31. [1, 0, 2]
+
+---
+
+### Final list of moves:
+
+```text
+[
+[1, 0, 2], [2, 0, 1], [1, 2, 1], [3, 0, 2], [1, 1, 0], [2, 1, 2], [1, 0, 2],
+[4, 0, 1],
+[1, 2, 1], [2, 2, 0], [1, 1, 0], [3, 2, 1], [1, 0, 2], [2, 0, 1], [1, 2, 1],
+[5, 0, 2],
+[1, 1, 0], [2, 1, 2], [1, 0, 2], [3, 1, 0], [1, 2, 1], [2, 2, 0], [1, 1, 0],
+[4, 1, 2],
+[1, 0, 2], [2, 0, 1], [1, 2, 1], [3, 0, 2], [1, 1, 0], [2, 1, 2], [1, 0, 2]
+]
+```
+
+That's the full 31-move solution.
+
+\[
+\boxed{[[1,0,2],[2,0,1],[1,2,1],[3,0,2],[1,1,0],[2,1,2],[1,0,2],[4,0,1],[1,2,1],[2,2,0],[1,1,0],[3,2,1],[1,0,2],[2,0,1],[1,2,1],[5,0,2],[1,1,0],[2,1,2],[1,0,2],[3,1,0],[1,2,1],[2,2,0],[1,1,0],[4,1,2],[1,0,2],[2,0,1],[1,2,1],[3,0,2],[1,1,0],[2,1,2],[1,0,2]]}
+\]

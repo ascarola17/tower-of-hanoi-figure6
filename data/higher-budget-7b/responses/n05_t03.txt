@@ -1,0 +1,39 @@
+
+
+To solve the Tower of Hanoi puzzle with 5 disks, we follow the rightmost bit method, which ensures each move is determined by the least significant differing bit in the binary representation of the move number. This method results in 31 moves, with each disk moved the number of times proportional to its size, specifically 2^(n - k) for the kth disk.
+
+Here is the complete list of moves:
+
+1. Move disk 1 from peg 0 to peg 1.
+2. Move disk 2 from peg 0 to peg 2.
+3. Move disk 1 from peg 1 to peg 2.
+4. Move disk 3 from peg 0 to peg 1.
+5. Move disk 1 from peg 2 to peg 0.
+6. Move disk 2 from peg 2 to peg 1.
+7. Move disk 1 from peg 0 to peg 1.
+8. Move disk 4 from peg 0 to peg 2.
+9. Move disk 1 from peg 1 to peg 2.
+10. Move disk 2 from peg 1 to peg 0.
+11. Move disk 1 from peg 2 to peg 0.
+12. Move disk 3 from peg 1 to peg 2.
+13. Move disk 1 from peg 0 to peg 1.
+14. Move disk 2 from peg 0 to peg 2.
+15. Move disk 1 from peg 1 to peg 2.
+16. Move disk 5 from peg 0 to peg 1.
+17. Move disk 1 from peg 2 to peg 0.
+18. Move disk 2 from peg 2 to peg 1.
+19. Move disk 1 from peg 0 to peg 1.
+20. Move disk 3 from peg 2 to peg 1.
+21. Move disk 1 from peg 1 to peg 0.
+22. Move disk 2 from peg 1 to peg 0.
+23. Move disk 1 from peg 0 to peg 2.
+24. Move disk 4 from peg 2 to peg 1.
+25. Move disk 1 from peg 0 to peg 1.
+26. Move disk 2 from peg 0 to peg 2.
+27. Move disk 1 from peg 1 to peg 2.
+28. Move disk 5 from peg 1 to peg 0.
+29. Move disk 1 from peg 2 to peg 1.
+30. Move disk 2 from peg 2 to peg 0.
+31. Move disk 1 from peg 1 to peg 0.
+
+This sequence ensures that all disks are moved correctly, with disk 5 only moving once at move 16, as per the rightmost bit method.

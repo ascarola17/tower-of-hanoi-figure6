@@ -1,0 +1,10 @@
+disks,trial,prompt_file,response_file,status,first_failure,move_count,extraction
+3,1,prompts/n03.txt,responses/n03_t01.txt,solved,,7,embedded
+3,2,prompts/n03.txt,responses/n03_t02.txt,solved,,7,direct
+3,3,prompts/n03.txt,responses/n03_t03.txt,solved,,7,direct
+5,1,prompts/n05.txt,responses/n05_t01.txt,solved,,31,direct
+5,2,prompts/n05.txt,responses/n05_t02.txt,solved,,31,direct
+5,3,prompts/n05.txt,responses/n05_t03.txt,solved,,31,embedded
+6,1,prompts/n06.txt,responses/n06_t01.txt,solved,,63,embedded
+6,2,prompts/n06.txt,responses/n06_t02.txt,solved,,63,direct
+6,3,prompts/n06.txt,responses/n06_t03.txt,solved,,63,direct

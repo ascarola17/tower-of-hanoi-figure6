@@ -1,0 +1,22 @@
+Solve this Tower of Hanoi puzzle. The pegs are numbered 0, 1, and 2.
+Disk 1 is the smallest. Each stack is listed from bottom to top.
+Move one disk at a time. You may move only the top disk of a peg.
+Never put a larger disk on a smaller disk.
+
+Example: For [[1], [], []] to [[], [], [1]], the solution is
+moves = [[1, 0, 2]]
+Each move is [disk, source peg, destination peg].
+
+Initial configuration: [[9, 8, 7, 6, 5, 4, 3, 2, 1], [], []]
+Goal configuration: [[], [], [9, 8, 7, 6, 5, 4, 3, 2, 1]]
+
+Return the full list as moves = [[disk, source, destination], ...].
+Use integer disk and peg numbers, and include every move explicitly.
+
+Use this recursive procedure to generate the move list, starting with H(9, 0, 2, 1). H(n, source, destination, spare) does the following in order:
+1. If n is 0, contribute no moves.
+2. Otherwise expand H(n-1, source, spare, destination).
+3. Append [n, source, destination].
+4. Expand H(n-1, spare, destination, source).
+
+The first recursive branch contributes 255 moves, then disk 9 moves from peg 0 to peg 2 as move 256, then the second branch contributes 255 moves. Use those boundaries to check the list length. In the final answer write one moves = [...] list containing all 511 ordered integer triples. Do not substitute code, a recursive call, a summary, or an ellipsis for any moves.

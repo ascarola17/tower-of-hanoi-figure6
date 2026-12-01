@@ -1,0 +1,12 @@
+{
+  "model": "deepseek-ai/deepseek-v4.1-flash-1017-maas",
+  "temperature": 0.6,
+  "generation_cap": 12288,
+  "trials": 9,
+  "disk_counts": [
+    3,
+    5,
+    6
+  ],
+  "seed": "API default"
+}

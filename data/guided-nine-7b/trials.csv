@@ -1,0 +1,4 @@
+"disks","trial","prompt_file","response_file"
+"9","1","prompts/n09.txt","responses/n09_t01.txt"
+"9","2","prompts/n09.txt","responses/n09_t02.txt"
+"9","3","prompts/n09.txt","responses/n09_t03.txt"

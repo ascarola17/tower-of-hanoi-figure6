@@ -14,6 +14,39 @@ This run keeps the same puzzle and full-solution scoring criterion. It changes t
 checkpoint, quantization, prompt example, temperature, generation cap, sample count
 and handling of format failures. The 7B checkpoint was chosen to fit the 8 GB RTX 4060.
 
+## Hosted model comparison
+
+We ran nine additional trials with `deepseek-ai/deepseek-v4.1-flash-1017-maas`
+on Google Cloud Model Garden. The calls reused the original prompt text,
+temperature (0.6), 12,288-token cap, and move checker. The hosted API used
+its default seeds. The checkpoint, quantization and serving environment differ.
+
+| Disks | Local DeepSeek 7B | Hosted DeepSeek V4.1 Flash 1017 |
+|---|---:|---:|
+| 3 | 2/3 | 3/3 |
+| 5 | 0/3 | 3/3 |
+| 6 | 0/3 | 3/3 |
+
+All nine hosted calls stopped normally. See `data/hosted-flash/` for final
+answers and raw API responses and `results/model_comparison.png` for the chart.
+The local budget and guided-prompt trials are saved under `data/higher-budget-7b/`
+and `data/guided-nine-7b/`. The hosted comparison tests a newer model on the same
+puzzles. Apple’s 32B numbers in the chart come from its published Figure 6.
+
+Replay the hosted answers without an API call:
+
+```sh
+python code/hanoi.py score data/hosted-flash
+```
+
+To collect new hosted answers from an authorized Google Cloud Shell session:
+
+```sh
+python code/run_vertex_hanoi.py data/rerun data/hosted-flash-rerun --project YOUR_PROJECT_ID
+```
+
+See the [hosted model documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/deepseek/deepseek-v41-flash-1017).
+
 ## Reproduce and inspect
 
 - `data/rerun/` contains raw answers, scores and run settings. `results/` contains the

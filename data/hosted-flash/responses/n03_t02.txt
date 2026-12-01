@@ -1,0 +1,69 @@
+We have 3 disks all on peg 0, and we want to move them all to peg 2.  
+The standard optimal solution for 3 disks requires 2³ − 1 = 7 moves.
+
+Let’s solve it step by step:
+
+**Initial:**  
+Peg 0: [3, 2, 1] (bottom to top)  
+Peg 1: []  
+Peg 2: []
+
+---
+
+**Step 1:** Move disk 1 from peg 0 to peg 2 (goal is to free disk 2).  
+State:  
+Peg 0: [3, 2]  
+Peg 1: []  
+Peg 2: [1]
+
+**Step 2:** Move disk 2 from peg 0 to peg 1.  
+State:  
+Peg 0: [3]  
+Peg 1: [2]  
+Peg 2: [1]
+
+**Step 3:** Move disk 1 from peg 2 to peg 1 (on top of disk 2).  
+State:  
+Peg 0: [3]  
+Peg 1: [2, 1]  
+Peg 2: []
+
+**Step 4:** Move disk 3 from peg 0 to peg 2 (largest disk to destination).  
+State:  
+Peg 0: []  
+Peg 1: [2, 1]  
+Peg 2: [3]
+
+**Step 5:** Move disk 1 from peg 1 to peg 0.  
+State:  
+Peg 0: [1]  
+Peg 1: [2]  
+Peg 2: [3]
+
+**Step 6:** Move disk 2 from peg 1 to peg 2 (on top of disk 3).  
+State:  
+Peg 0: [1]  
+Peg 1: []  
+Peg 2: [3, 2]
+
+**Step 7:** Move disk 1 from peg 0 to peg 2.  
+State:  
+Peg 0: []  
+Peg 1: []  
+Peg 2: [3, 2, 1] ✅
+
+---
+
+Final moves list:
+
+```python
+moves = [
+    [1, 0, 2],
+    [2, 0, 1],
+    [1, 2, 1],
+    [3, 0, 2],
+    [1, 1, 0],
+    [2, 1, 2],
+    [1, 0, 2]
+]
+```

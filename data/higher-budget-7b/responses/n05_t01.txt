@@ -1,0 +1,75 @@
+
+
+The solution to the Tower of Hanoi puzzle with 5 disks, moving from peg 0 to peg 2, involves a recursive approach where each disk is moved in the correct order to ensure that no larger disk is placed on top of a smaller one. The sequence of moves is as follows:
+
+1. Move disk1 from peg0 to peg2.
+2. Move disk2 from peg0 to peg1.
+3. Move disk1 from peg2 to peg1.
+4. Move disk3 from peg0 to peg2.
+5. Move disk1 from peg1 to peg0.
+6. Move disk2 from peg1 to peg2.
+7. Move disk1 from peg0 to peg1.
+8. Move disk4 from peg0 to peg1.
+9. Move disk1 from peg1 to peg0.
+10. Move disk2 from peg2 to peg0.
+11. Move disk1 from peg0 to peg1.
+12. Move disk3 from peg2 to peg1.
+13. Move disk1 from peg1 to peg0.
+14. Move disk2 from peg0 to peg2.
+15. Move disk1 from peg0 to peg1.
+16. Move disk4 from peg1 to peg2.
+17. Move disk1 from peg1 to peg0.
+18. Move disk2 from peg2 to peg1.
+19. Move disk1 from peg0 to peg2.
+20. Move disk5 from peg0 to peg2.
+21. Move disk1 from peg2 to peg1.
+22. Move disk2 from peg1 to peg0.
+23. Move disk1 from peg0 to peg1.
+24. Move disk3 from peg1 to peg2.
+25. Move disk1 from peg2 to peg0.
+26. Move disk2 from peg0 to peg1.
+27. Move disk1 from peg0 to peg2.
+28. Move disk4 from peg1 to peg2.
+29. Move disk1 from peg2 to peg1.
+30. Move disk2 from peg1 to peg0.
+31. Move disk1 from peg0 to peg2.
+
+After these 31 moves, all disks will be moved to peg2 in the correct order: [5,4,3,2,1].
+
+The final list of moves is:
+
+```plaintext
+[
+  ["disk1", "peg0", "peg2"],
+  ["disk2", "peg0", "peg1"],
+  ["disk1", "peg2", "peg1"],
+  ["disk3", "peg0", "peg2"],
+  ["disk1", "peg1", "peg0"],
+  ["disk2", "peg1", "peg2"],
+  ["disk1", "peg0", "peg1"],
+  ["disk4", "peg0", "peg1"],
+  ["disk1", "peg1", "peg0"],
+  ["disk2", "peg2", "peg0"],
+  ["disk1", "peg0", "peg1"],
+  ["disk3", "peg2", "peg1"],
+  ["disk1", "peg1", "peg0"],
+  ["disk2", "peg0", "peg2"],
+  ["disk1", "peg0", "peg1"],
+  ["disk4", "peg1", "peg2"],
+  ["disk1", "peg2", "peg0"],
+  ["disk2", "peg2", "peg1"],
+  ["disk1", "peg0", "peg2"],
+  ["disk5", "peg0", "peg2"],
+  ["disk1", "peg2", "peg1"],
+  ["disk2", "peg1", "peg0"],
+  ["disk1", "peg0", "peg1"],
+  ["disk3", "peg1", "peg2"],
+  ["disk1", "peg2", "peg0"],
+  ["disk2", "peg0", "peg1"],
+  ["disk1", "peg0", "peg2"],
+  ["disk4", "peg1", "peg2"],
+  ["disk1", "peg2", "peg1"],
+  ["disk2", "peg1", "peg0"],
+  ["disk1", "peg0", "peg2"]
+]
+```
