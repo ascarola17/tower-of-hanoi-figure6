@@ -18,6 +18,8 @@ The 32B rerun solved **5/9**, including **2/6** beyond the worked three-disk exa
 - [Accuracy and generated-token charts](results/apple_32b_accuracy_and_tokens.png)
 - [Report](report/group_tower_of_hanoi_2page_report.pdf), [poster](poster/tower_of_hanoi_poster.pdf) and [speaker notes](poster/speaker_script.pdf)
 
+The `code/` folder contains inference, scoring and plotting scripts. Andi Scarola and Daniel Rivera prepared this replication for Nan Jiang’s Fall 2026 course.
+
 Replay the final move lists without an inference service:
 
 ```sh
